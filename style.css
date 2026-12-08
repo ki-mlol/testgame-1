@@ -1,0 +1,369 @@
+/* ==========================================================================
+   เกม: คุณตา/คุณยายตรวจแชท – สไตล์
+   สารบัญ
+     1. ตัวแปรสีและค่าพื้นฐาน
+     2. โครงหน้า
+     3. กล่องสไตล์พิกเซล / แถบสถานะ
+     4. ฉากห้องนั่งเล่น
+     5. หน้าแชท
+     6. ปุ่ม
+     7. ข้อความช่วยเหลือ / ผลลัพธ์ / รายการ
+     8. สมุดลูกหลาน
+   ========================================================================== */
+
+
+/* ---------- 1) ตัวแปรสีและค่าพื้นฐาน ---------- */
+:root {
+  --ink: #2b2140;   /* สีตัวอักษรและเส้นขอบ */
+  --pan: #fdf6c8;   /* สีพื้นกล่อง */
+  --wall: #7fc4b0;  /* สีผนังในฉาก */
+  --pk:  #ff6fa5;   /* ชมพู */
+  --tl:  #2fa59a;   /* เขียวอมฟ้า */
+  --bad: #d6334a;   /* แดง (ผิด/อันตราย) */
+  --ok:  #2e9c4a;   /* เขียว (ถูก) */
+}
+
+:root {
+  box-sizing: border-box;
+  /* เว้นขอบให้พ้นรอยบากของมือถือ */
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+img {
+  image-rendering: pixelated; /* ให้พิกเซลอาร์ตคมชัด */
+}
+
+
+/* ---------- 2) โครงหน้า ---------- */
+body {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  background: #3a2d5c;
+  color: var(--ink);
+  font-family: Mali, 'Sarabun', Tahoma, sans-serif;
+  font-size: 16px;
+}
+
+#app {
+  width: 100%;
+  max-width: 540px;
+  padding: 10px;
+}
+
+
+/* ---------- 3) กล่องสไตล์พิกเซล / แถบสถานะ ---------- */
+.px {
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 4px solid var(--ink);
+  background: var(--pan);
+  box-shadow: 4px 4px 0 #0007;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+
+/* ---------- 4) ฉากห้องนั่งเล่น ---------- */
+.scene {
+  position: relative;
+  height: 112px;
+  padding: 0;
+  overflow: hidden;
+  /* ผนัง 68% บน / พื้นไม้ด้านล่าง */
+  background: linear-gradient(var(--wall) 68%, #a8703f 68%);
+}
+
+/* หน้าต่าง (เส้นกากบาทวาดด้วย inset shadow) */
+.win {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  width: 60px;
+  height: 50px;
+  background: #9fe0ff;
+  border: 4px solid var(--ink);
+  box-shadow:
+    inset 26px 0 0 -24px var(--ink),
+    inset 0 -22px 0 -20px var(--ink);
+}
+
+.sofa {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 150px;
+  height: 52px;
+  background: var(--pk);
+  border: 4px solid var(--ink);
+  box-shadow: inset 0 14px 0 #ff9cc0;
+}
+
+.rug {
+  position: absolute;
+  left: 20px;
+  bottom: 6px;
+  width: 110px;
+  height: 14px;
+  background: #e8b43a;
+  border: 3px solid var(--ink);
+}
+
+/* ตัวละครคุณตา/คุณยาย */
+.el {
+  position: absolute;
+  right: 56px;
+  bottom: 30px;
+  width: 56px;
+  height: 56px;
+}
+
+/* นาฬิกาดิจิทัล */
+.clk {
+  position: absolute;
+  left: 92px;
+  top: 14px;
+  padding: 2px 6px;
+  background: #222;
+  border: 3px solid var(--ink);
+  color: #7dff9a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tre {
+  position: absolute;
+  left: 150px;
+  bottom: 10px;
+  font-size: 40px;
+}
+
+.pet {
+  position: absolute;
+  left: 44px;
+  bottom: 10px;
+  font-size: 28px;
+}
+
+
+/* ---------- 5) หน้าแชท ---------- */
+/* หัวแชท: รูปโปรไฟล์ + ชื่อ/เบอร์ */
+.chat {
+  display: flex;
+  gap: 10px;
+}
+
+.av {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  background: #fff;
+  border: 3px solid var(--ink);
+}
+
+.pf b {
+  display: block;
+  font-size: 17px;
+}
+
+.pf span {
+  font-size: 14px;
+}
+
+/* รายการข้อความ */
+.msgs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+/* ฟองข้อความฝั่งตรงข้าม */
+.bb {
+  align-self: flex-start;
+  max-width: 90%;
+  min-height: 2.2em;
+  padding: 7px 10px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 14px 14px 14px 2px;
+  line-height: 1.4;
+}
+
+/* ฟองข้อความของเรา (ต้องอยู่ต่อจาก .bb เพื่อให้ทับค่าเดิม) */
+.me {
+  align-self: flex-end;
+  background: #8de08a;
+  border-radius: 14px 14px 2px 14px;
+}
+
+.rd {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* กล่องลิงก์/บัญชีที่แนบมา + ปุ่ม "ส่องดู" */
+.lens {
+  align-self: flex-start;
+  padding: 6px 10px;
+  background: #fff7d6;
+  border: 3px dashed var(--ink);
+  font-size: 14px;
+  word-break: break-all;
+}
+
+.lens button {
+  flex: none;
+  margin-left: 6px;
+  padding: 4px 8px;
+  font-size: 14px;
+}
+
+/* หมายเหตุ: .att ไม่ได้ถูกใช้ใน game.js (ใช้ .lens แทน) เก็บไว้เผื่อใช้ภายหลัง */
+.att {
+  align-self: flex-start;
+  padding: 6px 10px;
+  background: #ffe9e9;
+  border: 3px dashed var(--bad);
+  font-size: 14px;
+  word-break: break-all;
+}
+
+/* รูปสลิปโอนเงิน */
+.slip {
+  align-self: flex-start;
+  width: 160px;
+  border: 3px solid var(--ink);
+}
+
+
+/* ---------- 6) ปุ่ม ---------- */
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  flex: 1;
+  padding: 12px 8px;
+  background: var(--tl);
+  border: 4px solid var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+button:focus-visible,
+summary:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 2px;
+}
+
+/* สีปุ่มตามหน้าที่ (ต้องอยู่ต่อจาก button เพื่อทับสีเริ่มต้น) */
+.b1 { background: var(--ok); }                   /* ตอบกลับ / ทำตามที่ขอ */
+.b2 { background: var(--bad); }                  /* บล็อก */
+.b3 { background: #e8a21a; color: var(--ink); }  /* โทรถาม / ตัวเลือกอื่น */
+
+button:disabled {
+  opacity: 0.45;
+}
+
+/* ปุ่มเปิด/ปิดเสียง ลอยมุมขวาล่าง */
+#mu {
+  position: fixed;
+  right: 8px;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  width: auto;
+  padding: 6px 10px;
+  background: var(--pk);
+  font-size: 14px;
+}
+
+
+/* ---------- 7) ข้อความช่วยเหลือ / ผลลัพธ์ / รายการ ---------- */
+h1,
+h2 {
+  margin: 0 0 8px;
+}
+
+h1 {
+  font-size: 26px;
+}
+
+/* กล่องคำใบ้หลังโทรถาม (ซ่อนไว้จนกว่าจะโทร) */
+.hint {
+  display: none;
+  margin-bottom: 10px;
+  padding: 8px;
+  background: #fff;
+  border: 3px solid var(--ink);
+}
+
+.ok { color: var(--ok); }
+.no { color: var(--bad); }
+
+ul {
+  margin: 4px 0;
+  padding-left: 20px;
+}
+
+li {
+  margin: 3px 0;
+}
+
+
+/* ---------- 8) สมุดลูกหลาน ---------- */
+summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kid {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.kid img {
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--ink);
+}
+.tre img {
+  width: 60px;
+  height: auto;
+  display: block;
+}
+.pet img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  display: block;
+}
